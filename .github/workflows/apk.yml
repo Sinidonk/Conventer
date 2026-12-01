@@ -12,10 +12,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.11.1
-      - run: unzip -o proyek-apk.zip -d proyek
+      - run: unzip -o Converter.zip -d proyek
       - run: gradle assembleDebug --no-daemon
-        working-directory: Conventer
+        working-directory: proyek
       - uses: actions/upload-artifact@v4
         with:
-          name: Conventer
-          path: proyek/app/build/outputs/apk/debug/COnventer.apk
+          name: apk
+          path: proyek/app/build/outputs/apk/debug/*.apk
